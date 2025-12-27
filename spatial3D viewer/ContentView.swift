@@ -6,16 +6,22 @@
 //
 
 import SwiftUI
+import SceneKit
 
 struct ContentView: View {
+    @StateObject private var gisController = GISController()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+    var body: some View {
+        ZStack {
+            // 3D View Layer
+            GISView(controller: gisController)
+                .edgesIgnoringSafeArea(.all)
+            
+            // UI Overlay with Data Import and Attributes
+            UIOverlay(controller: gisController)
         }
-        .padding()
+    }
     }
 }
 
